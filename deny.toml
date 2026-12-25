@@ -9,7 +9,6 @@ ignore = []
 [licenses]
 confidence-threshold = 0.90
 allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "Unicode-3.0", "MPL-2.0"]
-deny = ["GPL-2.0", "GPL-3.0", "AGPL-3.0"]
 exceptions = []
 
 [bans]
