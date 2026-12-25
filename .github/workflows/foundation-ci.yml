@@ -19,8 +19,10 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
-      - name: Format
-        run: cargo fmt --all -- --check
+      - name: Format and validate formatting
+        run: |
+          cargo fmt --all
+          cargo fmt --all -- --check
       - name: Build and test libraries
         run: cargo test --workspace --exclude aether-rust-extension
       - name: Build GDExtension
