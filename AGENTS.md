@@ -10,3 +10,5 @@
 - SolidCraft and Manifold are separate adapters; audit pinned revisions and every transitive dependency.
 - Do not claim builds or tests passed without actual CI evidence.
 - Every change requires tests, license review, and a status report.
+
+- CI must run formatting, compilation, unit tests and dependency/license checks before a release is marked complete.
