@@ -1,0 +1,7 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.8"
+
+[libraries]
+linux.debug.x86_64 = "res://bin/libaether_rust_extension.so"
+linux.release.x86_64 = "res://bin/libaether_rust_extension.so"

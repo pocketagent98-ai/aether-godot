@@ -1,0 +1,11 @@
+[package]
+name = "aether-solidcraft"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+solidcraft-geom = { git = "https://github.com/tangency-labs/solidcraft", rev = "58411e5f98a195f30c4cb05a8adc788a4b43ab46" }
+solidcraft-sketch = { git = "https://github.com/tangency-labs/solidcraft", rev = "58411e5f98a195f30c4cb05a8adc788a4b43ab46", default-features = false }
+solidcraft-kernel = { git = "https://github.com/tangency-labs/solidcraft", rev = "58411e5f98a195f30c4cb05a8adc788a4b43ab46", default-features = false }

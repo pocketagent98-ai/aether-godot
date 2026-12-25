@@ -1,0 +1,9 @@
+[package]
+name = "aether-geometry"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+manifold-rust = "0.19.10"

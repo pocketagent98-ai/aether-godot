@@ -1,0 +1,33 @@
+name: Aether Foundation CI
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aether-foundation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format and validate formatting
+        run: |
+          cargo fmt --all
+          cargo fmt --all -- --check
+      - name: Build and test libraries
+        run: cargo test --workspace --exclude aether-rust-extension
+      - name: Build GDExtension
+        run: cargo build --release -p aether-rust-extension
+      - name: License policy check
+        run: |
+          cargo install cargo-deny --locked
+          cargo deny check
